@@ -1,0 +1,102 @@
+Build a full-stack web application called SREC SMARTQ PRINT HUB with the following stack:
+
+Frontend: React + TailwindCSS (theme colors: white, light green, blue; font: Poppins).
+
+Backend: Node.js + Express.
+
+Database: PostgreSQL with Prisma ORM.
+
+
+🔐 Authentication
+
+Role-based login (Student, Faculty, Library Operator, Food Court Operator).
+
+JWT-based auth.
+
+Redirect users to their respective dashboards after login.
+
+
+👩‍🎓 Student Dashboard
+
+Upload documents (PDF, Word, Images).
+
+Select printing location (Library or Food Court).
+
+Open print options modal (like Ctrl+P: fit to width/page, portrait/landscape, single/both sides, color or b&w, paper size).
+
+Show print preview before confirming.
+
+Auto-calculate bill based on operator-set rates.
+
+“Pay Now” button → integrate Razorpay UPI intent flow (GPay, PhonePe, Paytm). The exact bill amount must be auto-pushed and cannot be edited by the user.
+
+Only after full payment, the order enters the operator queue.
+
+Track order status: Pending → In Progress → Completed.
+
+View order history (past orders + re-download invoices).
+
+Wallet system: recharge via UPI, auto-deduct for each order.
+
+Extra tools: Poster templates, Image-to-PDF scanner, Auto footer with student details for record submissions.
+
+Multilingual toggle (English + Tamil).
+
+
+👨‍🏫 Faculty Dashboard
+
+Same as student, but with Confidential Print Requests (files auto-deleted after printing).
+
+Order history for tracking.
+
+Use cases: research papers, circulars, internal docs (not exam papers).
+
+
+🖥 Operator Dashboards
+
+Separate dashboards for Library and Food Court (orders should not mix).
+
+Current Orders Queue: view orders, mark as In Progress → Completed.
+
+Order History: view details of past orders.
+
+Daily Revenue Dashboard: show total income of the day, order count, and breakdown (color vs b&w, binding, posters).
+
+Ability to set and edit printing rates (per page, color/b&w, binding, poster, etc.).
+
+
+⚙ Backend Features
+
+REST APIs: /login, /upload, /order, /pay, /queue, /history, /revenue.
+
+Middleware for role-based access control.
+
+File uploads with Multer; store in local folder or cloud (AWS S3 optional).
+
+Payment confirmation via Razorpay webhooks → update DB.
+
+Queue auto-classification: High / Medium / Low priority based on collection time.
+
+Auto-delete faculty files after order completion.
+
+
+🗄 Database Schema (PostgreSQL)
+
+Users: id, name, email, password, role, wallet_balance, created_at.
+
+Rates: id, location, bw_rate, color_rate, binding_rate, poster_rate, updated_at.
+
+Orders: id, user_id, location, file_url, print_options (JSON), pages, total_amount, payment_status, status (pending/in-progress/completed), priority, created_at.
+
+Payments: id, order_id, method, amount, status, txn_id, created_at.
+
+Relations: Users→Orders (1:M), Orders→Payments (1:1).
+
+
+🎨 UI Guidelines
+
+Minimal Smart Campus theme (white background, light green highlights, blue accents).
+
+Rounded corners, soft shadows, clean icons.
+
+Responsive for desktop + mobile.
